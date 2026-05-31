@@ -2695,6 +2695,186 @@
       fill: #fff;
       display: block;
     }
+
+    /* ════════════════════════════════════════
+       DIGEST CARD (Summary Section)
+    ════════════════════════════════════════ */
+    .digest-section {
+      margin-bottom: 32px;
+    }
+
+    .digest-card {
+      background: #fff;
+      border: 1px solid #c9c9c9;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .digest-card-body {
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+    }
+
+    .digest-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+      padding-right: 80px; /* space for badge */
+    }
+
+    .digest-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .digest-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .digest-title-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .digest-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2e2e2e;
+      line-height: 22px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .digest-subtitle {
+      font-size: 12px;
+      font-weight: 400;
+      color: #2e2e2e;
+      line-height: 17px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .digest-badge {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f9e3b6;
+      color: #8c4b02;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 17px;
+      height: 25px;
+    }
+
+    .digest-badge-icon {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 10px;
+    }
+
+    .digest-badge-bar {
+      width: 3px;
+      height: 10px;
+      border-radius: 1px;
+    }
+
+    .digest-badge-icon .bar1 { background: #8c4b02; }
+    .digest-badge-icon .bar2 { background: #8c4b02; }
+    .digest-badge-icon .bar3 { background: rgba(140, 75, 2, 0.2); }
+    .digest-badge-icon .bar4 { background: rgba(140, 75, 2, 0.2); }
+    .digest-badge-icon .bar5 { background: rgba(140, 75, 2, 0.2); }
+
+    /* Badge variations */
+    .digest-badge.critical {
+      background: #fddde3;
+      color: #b60554;
+    }
+    .digest-badge.critical .bar1,
+    .digest-badge.critical .bar2,
+    .digest-badge.critical .bar3,
+    .digest-badge.critical .bar4,
+    .digest-badge.critical .bar5 {
+      background: #b60554;
+    }
+
+    .digest-badge.high {
+      background: #ffe4c2;
+      color: #a9590f;
+    }
+    .digest-badge.high .bar1,
+    .digest-badge.high .bar2,
+    .digest-badge.high .bar3,
+    .digest-badge.high .bar4 {
+      background: #a9590f;
+    }
+    .digest-badge.high .bar5 {
+      background: rgba(169, 89, 15, 0.2);
+    }
+
+    .digest-badge.medium {
+      background: #d0e8ff;
+      color: #0176d3;
+    }
+    .digest-badge.medium .bar1,
+    .digest-badge.medium .bar2,
+    .digest-badge.medium .bar3 {
+      background: #0176d3;
+    }
+    .digest-badge.medium .bar4,
+    .digest-badge.medium .bar5 {
+      background: rgba(1, 118, 211, 0.2);
+    }
+
+    .digest-content {
+      padding: 4px 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: #2e2e2e;
+      line-height: 19px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .digest-content strong {
+      font-weight: 700;
+    }
+
+    .digest-footer {
+      background: #fff;
+      border-top: 1px solid #c9c9c9;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .digest-view-more {
+      color: #0250d9;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 18px;
+      text-decoration: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      transition: color 0.12s;
+    }
+
+    .digest-view-more:hover {
+      color: #014486;
+      text-decoration: underline;
+    }
   </style>
 <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 </head>
@@ -2801,6 +2981,45 @@
       <div style="margin-bottom: 24px;">
         <h1 style="font-size: 28px; font-weight: 700; color: #032d60; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">MI Today</h1>
         <p style="font-size: 14px; color: #706e6b; margin: 0; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">Your daily intelligence briefing — signals, campaigns, and actions that matter right now.</p>
+      </div>
+
+      <!-- SUMMARY SECTION - Digest Cards -->
+      <div class="digest-section">
+        <div class="digest-card">
+          <div class="digest-card-body">
+            <div style="flex: 1;">
+              <div class="digest-header">
+                <div class="digest-icon">
+                  <img src="https://www.figma.com/api/mcp/asset/6eb9af1b-f7ca-4240-93cf-f1ebf818dae2" alt="AI Summary Icon">
+                </div>
+                <div class="digest-title-wrapper">
+                  <div class="digest-title">What happened while you were away</div>
+                  <div class="digest-subtitle">Updating daily at 7:00 AM</div>
+                </div>
+              </div>
+
+              <!-- Badge - positioned absolutely in top-right -->
+              <div class="digest-badge">
+                <div class="digest-badge-icon">
+                  <div class="digest-badge-bar bar1"></div>
+                  <div class="digest-badge-bar bar2"></div>
+                  <div class="digest-badge-bar bar3"></div>
+                  <div class="digest-badge-bar bar4"></div>
+                  <div class="digest-badge-bar bar5"></div>
+                </div>
+                <span>Low</span>
+              </div>
+
+              <div class="digest-content">
+                The high-value Commercial <strong>Auto segment faces a critical 92% non-renewal risk</strong>, requiring immediate action to prevent revenue loss. <strong>Customer sentiment has dropped 15% month-over-month due to lower claims satisfaction and increased policy risk</strong>. Additionally, complex <strong>claim escalations have exceeded thresholds</strong>, causing service delays and impacting customer satisfaction.
+              </div>
+            </div>
+          </div>
+
+          <div class="digest-footer">
+            <a href="#" class="digest-view-more">View More</a>
+          </div>
+        </div>
       </div>
 
       <!-- Title + Search row -->
@@ -4292,6 +4511,17 @@
     const modal = document.getElementById('optimizeBudgetModal');
     if (modal && e.target === modal) {
       closeOptimizeBudgetModal();
+    }
+  });
+
+  /* ── Digest Card: View More Integration ── */
+  document.addEventListener('DOMContentLoaded', function() {
+    const viewMoreLink = document.querySelector('.digest-view-more');
+    if (viewMoreLink) {
+      viewMoreLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        openPanel('Show me more details about what happened while I was away');
+      });
     }
   });
 </script>
