@@ -2293,7 +2293,7 @@
       display: grid;
       grid-template-columns: 580px 280px;
       gap: 28px;
-      padding: 24px 0 0;
+      padding: 0;
       align-items: start;
     }
     .feed-col { display: flex; flex-direction: column; min-width: 0; }
@@ -2700,30 +2700,37 @@
        DIGEST CARD (Summary Section)
     ════════════════════════════════════════ */
     .digest-section {
-      margin-bottom: 32px;
+      margin-bottom: 0;
     }
 
     .digest-card {
       background: #fff;
-      border: 1px solid #c9c9c9;
-      border-radius: 20px;
+      border: 1px solid #e0e5ea;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .digest-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.08);
+      transform: translateY(-1px);
     }
 
     .digest-card-body {
-      padding: 16px 20px;
+      padding: 18px 20px;
       display: flex;
       align-items: flex-start;
-      gap: 16px;
+      gap: 12px;
       position: relative;
     }
 
     .digest-header {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 8px;
-      padding-right: 80px; /* space for badge */
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-right: 85px; /* space for badge */
     }
 
     .digest-icon {
@@ -2747,32 +2754,33 @@
     .digest-title {
       font-size: 16px;
       font-weight: 600;
-      color: #2e2e2e;
+      color: #032d60;
       line-height: 22px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      letter-spacing: -0.01em;
     }
 
     .digest-subtitle {
       font-size: 12px;
       font-weight: 400;
-      color: #2e2e2e;
-      line-height: 17px;
+      color: #706e6b;
+      line-height: 18px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     .digest-badge {
       position: absolute;
-      top: 16px;
+      top: 18px;
       right: 20px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: #f9e3b6;
       color: #8c4b02;
-      padding: 4px 8px;
+      padding: 5px 8px;
       border-radius: 4px;
       font-size: 12px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 17px;
       height: 25px;
     }
@@ -2838,42 +2846,185 @@
     }
 
     .digest-content {
-      padding: 4px 0;
+      padding: 6px 0 0 0;
       font-size: 14px;
       font-weight: 400;
       color: #2e2e2e;
-      line-height: 19px;
+      line-height: 22px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      letter-spacing: 0;
     }
 
     .digest-content strong {
       font-weight: 700;
+      color: #032d60;
     }
 
     .digest-footer {
-      background: #fff;
-      border-top: 1px solid #c9c9c9;
-      padding: 12px 16px;
+      background: #fafbfc;
+      border-top: 1px solid #e0e5ea;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 42px;
-      border-radius: 0 0 20px 20px;
+      min-height: 44px;
+      border-radius: 0 0 16px 16px;
     }
 
     .digest-view-more {
-      color: #0250d9;
+      color: #0176d3;
       font-size: 13px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 18px;
       text-decoration: none;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      transition: color 0.12s;
+      transition: color 0.15s ease, transform 0.15s ease;
+      display: inline-block;
     }
 
     .digest-view-more:hover {
       color: #014486;
-      text-decoration: underline;
+      transform: translateX(2px);
+    }
+
+    .digest-view-more::after {
+      content: ' →';
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .digest-view-more:hover::after {
+      opacity: 1;
+    }
+
+    /* ════════════════════════════════════════
+       DIGEST METRICS CARDS (Expandable)
+    ════════════════════════════════════════ */
+    .digest-metrics {
+      display: none;
+      padding: 0 20px 20px 20px;
+      gap: 16px;
+    }
+
+    .digest-metrics.expanded {
+      display: flex;
+    }
+
+    .metric-card {
+      flex: 1;
+      min-width: 150px;
+      background: #fff;
+      border: 1px solid #c9c9c9;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .metric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2e2e2e;
+      line-height: 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .metric-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 16px;
+      height: 22px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: #b60554;
+    }
+
+    .metric-status.success {
+      background: #acf3e4;
+      color: #056764;
+    }
+
+    .metric-status.error {
+      background: transparent;
+      color: #b60554;
+    }
+
+    .metric-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .metric-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-height: 32px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 32px;
+      color: #032d60;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .metric-label {
+      font-size: 14px;
+      font-weight: 400;
+      color: #706e6b;
+      line-height: 32px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .metric-change {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-change-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #056764;
+      line-height: 18px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .metric-change-desc {
+      font-size: 11px;
+      font-weight: 400;
+      color: #706e6b;
+      line-height: 16px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .digest-toggle-icon {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s ease;
+    }
+
+    .digest-toggle-icon.rotated {
+      transform: rotate(180deg);
     }
   </style>
 <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
@@ -2969,61 +3120,147 @@
 <!-- APP SHELL -->
 <div class="app-shell">
 <div class="main-scroll" id="mainScroll">
-<main style="padding-bottom:130px; display:flex; justify-content:center;">
+<main style="padding: 32px 40px 130px; display:flex; flex-direction:column; align-items:center;">
+
+  <!-- PAGE HEADER -->
+  <div style="width: 100%; max-width: 888px; margin-bottom: 24px;">
+    <h1 style="font-size: 28px; font-weight: 700; color: #032d60; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.02em;">MI Today</h1>
+    <p style="font-size: 14px; color: #706e6b; margin: 0; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">Your daily intelligence briefing — signals, campaigns, and actions that matter right now.</p>
+  </div>
+
+  <!-- SUMMARY SECTION - Full Width Above Everything -->
+  <div style="width: 100%; max-width: 888px; margin-bottom: 32px;">
+    <div class="digest-section">
+      <h2 style="font-size: 16px; font-weight: 400; color: #706e6b; margin: 0 0 12px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.01em;">Digest Cards</h2>
+      <div class="digest-card">
+        <div class="digest-card-body">
+          <div style="flex: 1;">
+            <div class="digest-header">
+              <div class="digest-icon">
+                <img src="https://www.figma.com/api/mcp/asset/6eb9af1b-f7ca-4240-93cf-f1ebf818dae2" alt="AI Summary Icon">
+              </div>
+              <div class="digest-title-wrapper">
+                <div class="digest-title">What happened while you were away</div>
+                <div class="digest-subtitle">Updating daily at 7:00 AM</div>
+              </div>
+            </div>
+
+            <!-- Badge - positioned absolutely in top-right -->
+            <div class="digest-badge">
+              <div class="digest-badge-icon">
+                <div class="digest-badge-bar bar1"></div>
+                <div class="digest-badge-bar bar2"></div>
+                <div class="digest-badge-bar bar3"></div>
+                <div class="digest-badge-bar bar4"></div>
+                <div class="digest-badge-bar bar5"></div>
+              </div>
+              <span>Low</span>
+            </div>
+
+            <div class="digest-content">
+              <strong>Google Ads below floor — $20K of $5.0M commitment.</strong><br><br>
+              $33K lifetime revenue · Google Ads $20K / $5.0M · Meta Ads $14K / $2.5M.<br>
+              Portfolio ROAS 0.05x (-99% vs 4.50x bench) — bleeding cash.<br><br>
+              <span style="color: #706e6b;">28% of spend in Google Ads. · As of May 31, 3:55 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Cards (Expandable) -->
+        <div class="digest-metrics" id="digestMetrics">
+          <!-- Card 1: Email -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-title">Email</div>
+            </div>
+            <div class="metric-details">
+              <div class="metric-value-row">
+                <span class="metric-value">$27K</span>
+              </div>
+              <div class="metric-change">
+                <span class="metric-change-desc">Revenue: $0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Google Ads -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-title">Google Ads</div>
+              <div class="metric-status error">-96%</div>
+            </div>
+            <div class="metric-details">
+              <div class="metric-value-row">
+                <span class="metric-value">$20K</span>
+                <span class="metric-label">/ $5.0M</span>
+              </div>
+              <div class="metric-change">
+                <span class="metric-change-desc">Revenue: $491K</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: LinkedIn Ads -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-title">LinkedIn Ads</div>
+              <div class="metric-status error">-98%</div>
+            </div>
+            <div class="metric-details">
+              <div class="metric-value-row">
+                <span class="metric-value">$11K</span>
+              </div>
+              <div class="metric-change">
+                <span class="metric-change-desc">Revenue: $465K</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Meta Ads -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-title">Meta Ads</div>
+              <div class="metric-status error">-84%</div>
+            </div>
+            <div class="metric-details">
+              <div class="metric-value-row">
+                <span class="metric-value">$14K</span>
+                <span class="metric-label">/ $2.5M</span>
+              </div>
+              <div class="metric-change">
+                <span class="metric-change-desc">Revenue: $85K</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Text -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-title">Text</div>
+            </div>
+            <div class="metric-details">
+              <div class="metric-value-row">
+                <span class="metric-value">$26K</span>
+              </div>
+              <div class="metric-change">
+                <span class="metric-change-desc">Revenue: $0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="digest-footer">
+          <a href="#" class="digest-view-more" id="digestToggle">View More</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- FEED LAYOUT -->
   <div class="feed-layout">
 
     <!-- LEFT: Feed of cards -->
     <div class="feed-col">
-
-      <!-- Page Header -->
-      <div style="margin-bottom: 24px;">
-        <h1 style="font-size: 28px; font-weight: 700; color: #032d60; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">MI Today</h1>
-        <p style="font-size: 14px; color: #706e6b; margin: 0; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">Your daily intelligence briefing — signals, campaigns, and actions that matter right now.</p>
-      </div>
-
-      <!-- SUMMARY SECTION - Digest Cards -->
-      <div class="digest-section">
-        <div class="digest-card">
-          <div class="digest-card-body">
-            <div style="flex: 1;">
-              <div class="digest-header">
-                <div class="digest-icon">
-                  <img src="https://www.figma.com/api/mcp/asset/6eb9af1b-f7ca-4240-93cf-f1ebf818dae2" alt="AI Summary Icon">
-                </div>
-                <div class="digest-title-wrapper">
-                  <div class="digest-title">What happened while you were away</div>
-                  <div class="digest-subtitle">Updating daily at 7:00 AM</div>
-                </div>
-              </div>
-
-              <!-- Badge - positioned absolutely in top-right -->
-              <div class="digest-badge">
-                <div class="digest-badge-icon">
-                  <div class="digest-badge-bar bar1"></div>
-                  <div class="digest-badge-bar bar2"></div>
-                  <div class="digest-badge-bar bar3"></div>
-                  <div class="digest-badge-bar bar4"></div>
-                  <div class="digest-badge-bar bar5"></div>
-                </div>
-                <span>Low</span>
-              </div>
-
-              <div class="digest-content">
-                <strong>Google Ads below floor — $20K of $5.0M commitment.</strong><br><br>
-                $33K lifetime revenue · Google Ads $20K / $5.0M · Meta Ads $14K / $2.5M.<br>
-                Portfolio ROAS 0.05x (-99% vs 4.50x bench) — bleeding cash.<br><br>
-                <span style="color: #706e6b;">28% of spend in Google Ads. · As of May 31, 3:55 PM</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="digest-footer">
-            <a href="#" class="digest-view-more">View More</a>
-          </div>
-        </div>
-      </div>
 
       <!-- Title + Search row -->
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
@@ -4517,13 +4754,26 @@
     }
   });
 
-  /* ── Digest Card: View More Integration ── */
+  /* ── Digest Card: Accordion Toggle ── */
   document.addEventListener('DOMContentLoaded', function() {
-    const viewMoreLink = document.querySelector('.digest-view-more');
-    if (viewMoreLink) {
-      viewMoreLink.addEventListener('click', function(e) {
+    const digestToggle = document.getElementById('digestToggle');
+    const digestMetrics = document.getElementById('digestMetrics');
+    let isExpanded = false;
+
+    if (digestToggle && digestMetrics) {
+      digestToggle.addEventListener('click', function(e) {
         e.preventDefault();
-        openPanel('Show me more details about what happened while I was away');
+        isExpanded = !isExpanded;
+
+        if (isExpanded) {
+          // Expand
+          digestMetrics.classList.add('expanded');
+          digestToggle.textContent = 'View Less';
+        } else {
+          // Collapse
+          digestMetrics.classList.remove('expanded');
+          digestToggle.textContent = 'View More';
+        }
       });
     }
   });
